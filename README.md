@@ -49,7 +49,7 @@ API key (no credit card required).
 
 ### 2. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/arxiv-tab-organizer.git
+git clone https://github.com/pMenMag/arxiv-tab-organizer.git
 cd arxiv-tab-organizer
 ```
 
