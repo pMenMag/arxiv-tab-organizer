@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+config.json
+API_key.txt
+
+# Python
+venv/
+__pycache__/
+.pytest_cache
+*.pyc
+*.pyo
+
+# Generated output (not source)
+cluster_plot.png
+*/Arxiv papers/
+index.json
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+    "manifest_version" : 3,
+    "name" : "Arxiv Tab Organizer",
+    "version" : "1.0",
+    "description": "Finds open arXiv tabs, downloads the papers, and organizes them into topic folders using clustering and an LLM.",
+    "permissions" : ["tabs"],
+    "host_permissions" : ["http://localhost:5000/*"],
+    "background" : { 
+      "service_worker" : "background.js"
+    },
+    "action": {
+        "default_icon": {
+          "16": "icon16.png",
+          "32": "icon32.png",
+          "48": "icon48.png",
+          "128": "icon128.png"
+        }
+    },
+    "icons": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+}

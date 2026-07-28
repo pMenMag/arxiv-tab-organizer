@@ -1,0 +1,179 @@
+:root {
+  --ink: #1b2027;
+  --ink-panel: #242b35;
+  --paper: #ede7da;
+  --paper-dim: #a39d8f;
+  --brass: #c9a227;
+  --brass-bright: #ddb840;
+  --rule: rgba(237, 231, 218, 0.14);
+  --rust: #b3593f;
+  --sage: #7f9c7a;
+ 
+  --font-mono: ui-monospace, "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  width: 320px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+}
+ 
+.catalog {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+ 
+/* --- Header --- */
+ 
+.catalog__header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--brass);
+}
+ 
+.catalog__eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 4px;
+}
+ 
+.catalog__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+}
+ 
+/* --- Buttons --- */
+ 
+.catalog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+ 
+.card-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+ 
+.card-button__icon {
+  /* Without an explicit size, a bare <svg> falls back to a browser-default
+     intrinsic size (300x150px), which blows the icon up and pushes the
+     label outside the button. */
+  width: 16px;
+  height: 16px;
+  color: var(--brass);
+  flex-shrink: 0;
+}
+ 
+.card-button--primary {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+ 
+.card-button--primary .card-button__icon {
+  color: var(--ink);
+}
+ 
+.card-button:hover {
+  border-color: var(--brass);
+}
+ 
+.card-button--primary:hover {
+  background: var(--brass-bright);
+  border-color: var(--brass-bright);
+}
+ 
+.card-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+ 
+.card-button--close .card-button__icon {
+  color: var(--rust);
+}
+ 
+.card-button--close:hover {
+  border-color: var(--rust);
+}
+ 
+.card-button:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 2px;
+}
+ 
+@media (prefers-reduced-motion: no-preference) {
+  .card-button {
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .card-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+ 
+/* --- Status card --- */
+
+.status-card {
+  padding: 10px 12px;
+  background: var(--ink-panel);
+  border-left: 2px solid var(--paper-dim);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+ 
+.status-card__text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--paper-dim);
+}
+ 
+.status-card[data-state="loading"] {
+  border-left-color: var(--brass);
+}
+.status-card[data-state="loading"] .status-card__text {
+  color: var(--paper);
+}
+ 
+.status-card[data-state="success"] {
+  border-left-color: var(--sage);
+}
+.status-card[data-state="success"] .status-card__text {
+  color: var(--paper);
+}
+ 
+.status-card[data-state="error"] {
+  border-left-color: var(--rust);
+}
+.status-card[data-state="error"] .status-card__text {
+  color: var(--paper);
+}
