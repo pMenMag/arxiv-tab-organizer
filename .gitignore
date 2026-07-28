@@ -11,8 +11,8 @@ __pycache__/
 *.pyo
 
 # Generated output (not source)
-cluster_plot.png
-*/Arxiv papers/
+server/cluster_plot.png
+Arxiv papers/
 index.json
 
 # Editor
